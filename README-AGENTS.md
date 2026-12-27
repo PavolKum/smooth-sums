@@ -37,7 +37,7 @@ The first checks the manifest, declaration references, exception lists and expli
 
 ## Full replays
 
-These commands start fresh builds. Files in build-* are local scratch. Keep the three proof trees separate because they reuse some module names. Time and memory vary. A timeout is inconclusive.
+These commands start fresh builds. Files in build-* are local scratch. Keep the three proof trees separate because they reuse some module names. Time and memory vary. A timeout is inconclusive. To extend the replay drivers' timeout limits without editing source files, set the environment variable `SUMS_TIMEOUT_SCALE` to an integer multiplier such as 3. The serial 5/4 replay has no built-in time limit.
 
 | Command from the repository root | Claims and checks |
 |---|---|
@@ -59,7 +59,9 @@ The late proof generator takes [63 integers](six/evidence/late7.txt) as goals an
 
 * [Oct.Four.Initial](six/lean/SevenEnd.lean) requires each target in three finite intervals to be expressible using a single listed window for its group. The chosen window can depend on the target. See [the lists](six/lean/SevenLists.lean).
 * [Join.Middle 11880262287](six/lean/Join.lean) requires coverage of every integer from 11,880,262,288 through 365,897,128,499. [Join.reduction](six/lean/FirstFailure.lean) reduces which targets need direct checking. It does not prove that the checks succeed.
-* The [last-gap implication](six/lean/CloseSeven.lean) and [exact interval](six/lean/SharpRange.lean) require both. The [tighter tail](six/lean/Tight.lean) needs the first. The exact threshold for one number and the 149 failures need neither.
+* The [last-gap implication](six/lean/CloseSeven.lean) and [exact interval](six/lean/SharpRange.lean) require both. The [tighter tail](six/lean/Tight.lean) takes `Oct.Tight.Initial`. [Plateau.promote](six/lean/SharpEnd.lean) derives that premise from `Oct.Four.Initial` by comparing the lists. The exact threshold for one number and the 149 failures need neither.
 * The 6/5 tails require ten [inclusive half-bands](six/lean/Final65.lean) or nine [strict half-bands](six/lean/StrictFinal.lean). The 13/11 tail requires nine [finite bands](six/lean/WindowEnd.lean). These implications do not supply a census.
+
+The 6/5 assumptions in the index reproduce the local `bands` parameters in the declarations. Some source comments retain names of the original generators. The resulting terms are included directly. You do not need those generators for the replay. The build drivers generate smaller compilation units from the hashed sources, so the hash of a generated piece differs from the original module.
 
 When reporting a discrepancy, record the tag, command, OS, compiler version, failing declaration and smallest counterexample available. Distinguish a missing prerequisite from a rejected theorem. See [attribution](NOTICE.md).

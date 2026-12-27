@@ -31,7 +31,7 @@ There is a separate question about **all** totals. Under two finite coverage ass
 
 > 729/625 ≤ r < 4,782,969/4,096,000
 
-The assumptions concern three starting bands of sums and the intervening range below them. **This release does not prove those assumptions in Lean.** A proof of impossibility for one integer remains valid independently of the claims about all greater integers.
+One assumption covers 354,016,866,212 consecutive integers. The other concerns three overlapping bands reaching 925,655,039,999. **This release does not prove those assumptions in Lean.** The separate arithmetic runs are outside this proof package. The proof of impossibility for one integer stands independently of the claims about all greater integers.
 
 ## Check the work
 

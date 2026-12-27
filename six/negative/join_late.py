@@ -29,7 +29,7 @@ for name in ['Oct','Half','Split','DescendData','Descend','LateJoin']:
     src=build/(name+'.lean')
     src.write_bytes((here/'lean'/src.name).read_bytes())
     code=sp.run([lean,'-j1','-o',name+'.olean',src.name],cwd=build,
-                env=dict(os.environ,LEAN_PATH=os.pathsep.join(map(str,paths)),LEAN_NUM_THREADS='1'),timeout=240,
+                env=dict(os.environ,LEAN_PATH=os.pathsep.join(map(str,paths)),LEAN_NUM_THREADS='1'),timeout=240*max(1,int(os.environ.get('SUMS_TIMEOUT_SCALE','1'))),
                 capture_output=True,encoding='utf8')
     output=code.stdout+code.stderr
     print(src.name,hashlib.sha256(src.read_bytes()).hexdigest(),code.returncode,flush=True)

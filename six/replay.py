@@ -26,7 +26,7 @@ def main():
     args=parser.parse_args()
     if not __debug__: raise RuntimeError('Use Python without -O')
     def want(label):return args.stage in ('all',label)
-    def test(*args):check('negative/test.py',3600,*args)
+    def test(*args):check('negative/test.py',3600*max(1,int(os.environ.get('SUMS_TIMEOUT_SCALE','1'))),*args)
     if want('quick'):
         test('Toy','Strict69','TrueSum','Probe','TightRej','First7Sum','Many')
         check('negative/descend.py','--check')

@@ -3,6 +3,7 @@ import hashlib, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 
 root=Path(__file__).resolve().parent
+invocation=Path.cwd()
 os.chdir(root)
 sys.stdout.reconfigure(encoding='utf-8')
 manifest=[s.split() for s in Path('sources.sha256').read_text().splitlines()]
@@ -25,7 +26,7 @@ if not lean or 'version 4.24.0,' not in subprocess.check_output([lean,'--version
     raise RuntimeError('Select Lean 4.24.0 via PATH or LEAN')
 finishing=len(sys.argv)==3 and sys.argv[1]=='--recheck-final'
 if finishing:
-    build=Path(sys.argv[2]).resolve(strict=True)
+    build=(invocation/sys.argv[2]).resolve(strict=True)
     if build.parent!=root or not build.name.startswith('build-'):
         raise ValueError('expected a local build directory')
     for digest,name in manifest:
@@ -52,4 +53,4 @@ for i,name in enumerate(names,1):
 if "'E54.final' depends on axioms: [propext, Classical.choice, Quot.sound]" not in output:
     raise RuntimeError(output)
 print(output,flush=True)
-subprocess.run([sys.executable,'-B','check_E.py','lean/Lower54.lean','exceptions_54.txt'],check=True)
+subprocess.run([sys.executable,'-I','-B','check_E.py','lean/Lower54.lean','exceptions_54.txt'],check=True)

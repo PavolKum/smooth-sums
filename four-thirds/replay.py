@@ -3,8 +3,10 @@ from pathlib import Path
 import tempfile,hashlib,shutil,re,sys,subprocess,os,time
 if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(encoding='utf-8')
 root=Path(__file__).resolve().parent
-lean=sys.argv[1] if len(sys.argv)>1 else 'lean'
-version=subprocess.check_output([lean,'--version'],text=True,encoding='utf8')
+lean=shutil.which(sys.argv[1] if len(sys.argv)>1 else os.environ.get('LEAN','lean'))
+if not lean:raise SystemExit('Select Lean 4.24.0 via PATH or LEAN')
+lean=os.path.abspath(lean)
+version=subprocess.check_output([lean,'--version'],cwd=root,text=True,encoding='utf8')
 if not re.search(r'\b4\.24\.0\b',version):raise SystemExit('Lean 4.24.0 required')
 print(version.strip(),flush=True)
 shared=(root/'Shared.lean').read_text(encoding='utf8')
@@ -16,9 +18,11 @@ allowed={'propext','Quot.sound','Classical.choice'}
 required={'E43.'+x for x in ('specification','large','lower','upper','count','classification','cutoff','result')}
 reported=set()
 start=time.monotonic()
-with tempfile.TemporaryDirectory(prefix='four-thirds-') as name:
+with tempfile.TemporaryDirectory(prefix='build-',dir=root) as name:
     cwd=Path(name)
     env=dict(os.environ,LEAN_PATH=name)
+    if subprocess.check_output([lean,'--version'],cwd=cwd,env=env,text=True,encoding='utf8')!=version:
+        raise RuntimeError('Lean version differs in build directory')
     modules=[p.stem for p in root.glob('*.lean')]
     checked=set()
     def build(mod):
@@ -33,7 +37,7 @@ with tempfile.TemporaryDirectory(prefix='four-thirds-') as name:
                 if dep!='Std':build(dep)
         shutil.copyfile(path,cwd/path.name)
         p=subprocess.run([lean,'-j','1','-M','840','-o',mod+'.olean',path.name],cwd=cwd,env=env,
-                         text=True,encoding='utf8',stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=900)
+                         text=True,encoding='utf8',stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=900*max(1,int(os.environ.get('SUMS_TIMEOUT_SCALE','1'))))
         if p.returncode or 'warning:' in p.stdout or 'error:' in p.stdout:
             raise RuntimeError(mod+' failed: '+p.stdout[:2000])
         for th,ax in re.findall(r"'([^']+)' depends on axioms: \[(.*?)\]",p.stdout):
@@ -55,7 +59,7 @@ with tempfile.TemporaryDirectory(prefix='four-thirds-') as name:
         file=cwd/(label+'.lean')
         file.write_text('import Shared\nset_option maxRecDepth 8192\nexample : '+wrong+' := by decide +kernel\n',encoding='utf8')
         p=subprocess.run([lean,'-j','1',file.name],cwd=cwd,env=env,text=True,encoding='utf8',
-                         stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=90)
+                         stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=90*max(1,int(os.environ.get('SUMS_TIMEOUT_SCALE','1'))))
         if p.returncode==0 or 'decide' not in p.stdout or 'false' not in p.stdout.lower():
             raise RuntimeError('unexpected negative control result '+p.stdout[:500])
         print('REJECTED',wrong,flush=True)

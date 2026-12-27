@@ -22,7 +22,7 @@ def run(jobs):
         waiting[name] = set(re.findall(r'^import (\w+)',src.read_text(encoding='utf8'),re.M))
     def compile_one(name):
         p = subprocess.run([lean,'-j1','-o',name+'.olean',name+'.lean'],cwd=build,
-                           env=env,capture_output=True,timeout=2400)
+                           env=env,capture_output=True,timeout=2400*max(1,int(os.environ.get('SUMS_TIMEOUT_SCALE','1'))))
         out = (p.stdout+p.stderr).decode('utf8')
         (build/(name+'.log')).write_text(out,encoding='utf8')
         if p.returncode or 'sorry' in out: raise ValueError(name+' '+out[-800:])

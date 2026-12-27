@@ -17,7 +17,8 @@
       "rule": "inclusive",
       "count": 1547,
       "last_exception": 85211,
-      "exceptions": "four-thirds/exceptions.txt"
+      "exceptions": "four-thirds/exceptions.txt",
+      "export_check": "Python compares the decimal file with the explicit Lean list E43.ex."
     },
     {
       "scope": "complete",
@@ -32,7 +33,8 @@
       "rule": "inclusive",
       "count": 72206,
       "last_exception": 4820631,
-      "exceptions": "five-four/exceptions_54.txt"
+      "exceptions": "five-four/exceptions_54.txt",
+      "export_check": "Lean proves the count and membership of E54.exceptions. Python compares the decimal export with its bitmask."
     },
     {
       "scope": "single_failure",
@@ -1032,8 +1034,9 @@
       "theorem": "Oct.Tight.tail",
       "claim": "The inclusive 729/625 rule covers every total from 365897128500 given the three bands.",
       "assumptions": [
-        "Oct.Four.Initial"
-      ]
+        "Oct.Tight.Initial"
+      ],
+      "transfer": "Plateau.promote derives Oct.Tight.Initial from Oct.Four.Initial."
     },
     {
       "scope": "conditional",
@@ -1041,7 +1044,7 @@
       "theorem": "Oct.Final65.tail65half",
       "claim": "The inclusive 6/5 rule covers every total from 100723623954 given ten half-bands.",
       "assumptions": [
-        "Final65 finite half-band hypothesis"
+        "bands : ∀ a, a < 10 → ∀ m, x a ≤ m → m ≤ c a → From (ws a) m"
       ]
     },
     {
@@ -1050,7 +1053,7 @@
       "theorem": "Oct.StrictFinal.tail65half",
       "claim": "The strict 6/5 rule covers every total from 163543946657 given nine half-bands.",
       "assumptions": [
-        "StrictFinal finite half-band hypothesis"
+        "bands : ∀ a, a < 9 → ∀ m, x a ≤ m → m ≤ c a → From (ws a) m"
       ]
     },
     {

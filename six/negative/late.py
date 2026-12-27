@@ -91,7 +91,7 @@ def check(ns,namespace,parts):
         path=build/(name+'.lean')
         path.write_bytes(body)
         proc=sp.run([lean,'-j1','-o',name+'.olean',path.name],cwd=build,
-            env=dict(os.environ,LEAN_PATH=str(build),LEAN_NUM_THREADS='1'),timeout=240,
+            env=dict(os.environ,LEAN_PATH=str(build),LEAN_NUM_THREADS='1'),timeout=240*max(1,int(os.environ.get('SUMS_TIMEOUT_SCALE','1'))),
             capture_output=True,creationflags=sp.BELOW_NORMAL_PRIORITY_CLASS if os.name=='nt' else 0)
         out=(proc.stdout+proc.stderr).decode('utf8')
         (build/(name+'.txt')).write_text(out,encoding='utf8')

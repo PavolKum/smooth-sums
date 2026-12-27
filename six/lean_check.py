@@ -26,7 +26,7 @@ for name in order:
     if re.search(rb'\b(sorry|axiom|admit|native_decide|unsafe|implemented_by|extern|elab|macro|run_tac|run_cmd|opaque|partial)\b',raw):
         raise ValueError('review source before use: '+name)
     (build/file).write_bytes(raw)
-    p=subprocess.run([lean,'-j1','-o',name+'.olean',file],cwd=build,env=env,capture_output=True,timeout=240)
+    p=subprocess.run([lean,'-j1','-o',name+'.olean',file],cwd=build,env=env,capture_output=True,timeout=240*max(1,int(os.environ.get('SUMS_TIMEOUT_SCALE','1'))))
     s=(p.stdout+p.stderr).decode('utf8')
     if p.returncode or 'sorry' in s:
         (build/(name+'.err')).write_text(s,encoding='utf8')

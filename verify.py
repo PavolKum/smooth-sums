@@ -45,6 +45,13 @@ def record_checks(rows,manifest):
             require(len(row['assumptions'])==(2 if name in ('Join.last7','Plateau.exactInterval') else 1),name)
             require(name not in ('Join.last7','Plateau.exactInterval') or
                     row['assumptions']==['Oct.Four.Initial','Join.Middle 11880262287'],name)
+            if name in ('Oct.Four.tail','Oct.Tight.tail','Oct.Windows.tail'):
+                arg='FiniteBands' if name=='Oct.Windows.tail' else 'Initial'
+                require(row['assumptions']==[ns+'.'+arg] and 'def '+arg+' : Prop' in src and
+                        re.search(r'theorem tail \(\w+ : '+arg+r'\)',src),name)
+            elif decl=='tail65half':
+                arg=re.search(r'theorem tail65half \((bands : [^\n]+)\)\n',src)
+                require(arg and row['assumptions']==[arg[1]],name)
         if 'rule' in row:require(row['rule'] in ('inclusive','strict'),name)
         if scope=='complete':
             values=list(map(int,read(row['exceptions']).splitlines()))
@@ -90,10 +97,12 @@ def main():
     require(len(terms)==16 and 2187*max(terms)==2560*min(terms),'Not on the boundary')
     require(terms==json.loads(re.search(r'const terms=(\[.*?\]);',read('Explore.html'))[1]),'Graph differs')
     witness(69,[20,24,25],5,4,False)
-    for mutate in ('assumptions','terms','repeat','rule','target'):
+    for mutate in ('assumptions','wrong_band','unnamed_band','terms','repeat','rule','target'):
         altered=copy.deepcopy(rows)
         by_name={r['theorem']:r for r in altered}
         if mutate=='assumptions':by_name['Join.last7']['assumptions'].pop()
+        if mutate=='wrong_band':by_name['Oct.Tight.tail']['assumptions']=['Oct.Four.Initial']
+        if mutate=='unnamed_band':by_name['Oct.StrictFinal.tail65half']['assumptions']=['bands']
         if mutate=='terms':by_name['Reject.First7Sum.atLimit']['terms'].pop()
         if mutate=='repeat':by_name['Reject.First7Sum.atLimit']['terms'][1]=terms[0]
         if mutate=='rule':by_name['First7.openRule']['rule']='inclusive'
@@ -101,7 +110,7 @@ def main():
         try:record_checks(altered,manifest)
         except ValueError:pass
         else:raise RuntimeError('Failed to reject '+mutate)
-    print('PASS 44 indexed claims, explicit sums and five rejected mutations')
+    print('PASS 44 indexed claims, explicit sums and seven rejected mutations')
     for args in [['five-four/replay.py','--sources-only'],
                  ['five-four/check_E.py','five-four/lean/Lower54.lean','five-four/exceptions_54.txt'],
                  ['six/negative/descend.py','--check']]:
