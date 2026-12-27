@@ -1,0 +1,65 @@
+# Verification guide · Smooth Sums v1.0.0
+
+Start with the [visual overview](README.md) or parse [results.json](results.json). Each selected statement has a relative source path, a Lean declaration, a scope and a list of external hypotheses. Read the actual signature before quoting a result.
+
+## Definitions
+
+A 5-smooth integer has the form 2ⁱ3ʲ5ᵏ for nonnegative integers i, j and k. The sum must have at least one term. All terms must differ. For a rational bound p/q with q positive, require q·u ≤ p·v for every ordered pair of terms u, v. The strict version uses < instead. One term is allowed subject to this same constraint.
+
+In [Reject.Fits](six/negative/Reject.lean) the third argument is 0 for inclusive and 1 for strict. The fourth argument is the target. [Join.fits_iff_rep](six/lean/Join.lean) aligns the inclusive predicate with [Oct.Rep](six/lean/Oct.lean). The two conventions agree at 7/6 because no admissible term has a factor of seven. Other ratios can behave differently.
+
+## What to trust
+
+| Scope in JSON | Meaning |
+|---|---|
+| complete | All positive failures, their number and maximum. Only inclusive 4/3 and 5/4 qualify. |
+| single_failure | Exclusion of one integer. A declaration named lastFails alone proves no maximality. |
+| witness | One explicit sum with the stated bound. |
+| single_threshold | Exact change for a single target. Positive rational denominator required. |
+| finite_subset | Every listed integer fails. No completeness conclusion. |
+| equivalence | Both rules have identical membership at the indicated ratio. |
+| conditional | A formal implication. Its listed coverage assumptions are external to this release. |
+
+A successful replay checks proofs with the Lean kernel. The standard axioms used across the proofs are propext, Classical.choice and Quot.sound. No external interval computation is installed as an axiom. Source digests detect file changes. The JSON, display, decimal lists and Python checks are aids to inspection.
+
+## Quick path
+
+Use a fresh extraction or checkout. Use Python 3.10+ and Lean **4.24.0** with the core distribution and Std. No Mathlib or pip packages are needed. Set PATH to the compiler's bin directory. The toolchain file also identifies the version for elan. Provision the compiler first if you need an offline run. Do not pass -O to Python.
+
+From the repository root, run these separately and stop on the first failure.
+
+```sh
+python -I -B verify.py
+python -I -B six/replay.py quick
+```
+
+The first checks the manifest, declaration references, exception lists and explicit examples. It does not call Lean. The second runs the checker, selected small cases, the sixteen-term sum and a deliberately false certificate in [TrueSum.lean.fail](six/negative/TrueSum.lean.fail). The checker must reject the assertion that 69 fails under inclusive 5/4. The quick path omits the long computations.
+
+## Full replays
+
+These commands start fresh builds. Files in build-* are local scratch. Keep the three proof trees separate because they reuse some module names. Time and memory vary. A timeout is inconclusive.
+
+| Command from the repository root | Claims and checks |
+|---|---|
+| `python -I -B four-thirds/replay.py` | [E43.result](four-thirds/Result.lean), eight modules, decimal list and six adverse controls |
+| `python -I -B five-four/replay.py` | [E54.final](five-four/lean/Final54.lean), 102 modules in manifest order, then the decimal export |
+| `python -I -B five-four/parallel.py 4` | Alternative 5/4 build using four workers and the same dependency graph |
+| `python -I -B six/replay.py points` | Exclusions and neighboring witnesses at inclusive and strict 6/5, 19/16, 13/11 and both rules at 32/27 |
+| `python -I -B six/replay.py critical` | [First7.closedRule and openRule](six/lean/First7.lean), including the exact lower exclusion and a sum at equality |
+| `python -I -B six/replay.py descent --jobs 4` | Regenerate 21 groups of three negative proofs, then [all63 and all149](six/lean/LateJoin.lean), [distinctness and size](six/lean/Descend.lean). Allow substantial time and disk space. |
+| `python -I -B six/replay.py tails` | Tail implications for both 6/5 conventions, 13/11 and 7/6, the [split](six/lean/Split.lean) and [first-failure reduction](six/lean/FirstFailure.lean) |
+| `python -I -B six/replay.py joined` | [Join.last7](six/lean/CloseSeven.lean), both conventions and the individual negative proof with successful neighbors |
+| `python -I -B six/replay.py interval` | [Plateau.exactInterval](six/lean/SharpRange.lean) and both endpoint examples |
+
+For all the six/ stages use `python -I -B six/replay.py all`. This includes the quick path. Use the root commands above separately for 4/3 and 5/4. The short check can finish in minutes. Budget hours for all modules on one CPU thread.
+
+The late proof generator takes [63 integers](six/evidence/late7.txt) as goals and supplies untrusted lists to [Reject.Many](six/negative/Many.lean). Lean checks coverage of the possible terms and eliminates every candidate subset. The proof of [multiplication](six/lean/Descend.lean) gives further exclusions by contraposition. The resulting 149 include the 63 original targets. [LateJoin](six/lean/LateJoin.lean) imports generated modules, so compiling it alone will fail. The driver also splits large sources into imports at declaration boundaries to control peak memory.
+
+## Explicit coverage premises
+
+* [Oct.Four.Initial](six/lean/SevenEnd.lean) requires each target in three finite intervals to be expressible using a single listed window for its group. The chosen window can depend on the target. See [the lists](six/lean/SevenLists.lean).
+* [Join.Middle 11880262287](six/lean/Join.lean) requires coverage of every integer from 11,880,262,288 through 365,897,128,499. [Join.reduction](six/lean/FirstFailure.lean) reduces which targets need direct checking. It does not prove that the checks succeed.
+* The [last-gap implication](six/lean/CloseSeven.lean) and [exact interval](six/lean/SharpRange.lean) require both. The [tighter tail](six/lean/Tight.lean) needs the first. The exact threshold for one number and the 149 failures need neither.
+* The 6/5 tails require ten [inclusive half-bands](six/lean/Final65.lean) or nine [strict half-bands](six/lean/StrictFinal.lean). The 13/11 tail requires nine [finite bands](six/lean/WindowEnd.lean). These implications do not supply a census.
+
+When reporting a discrepancy, record the tag, command, OS, compiler version, failing declaration and smallest counterexample available. Distinguish a missing prerequisite from a rejected theorem. See [attribution](NOTICE.md).

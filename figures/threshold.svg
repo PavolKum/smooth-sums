@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+<title id="title">When does 11,880,262,287 become possible?</title>
+<desc id="desc">The ratio 7/6 is too small. At 2,560/2,187 a sum of sixteen distinct 5-smooth integers works. The horizontal axis is the permitted percentage spread from 16 to 18 percent.</desc>
+<rect width="1200" height="420" fill="#0d0d0f"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#f3efe8">
+<text x="54" y="52" font-size="19" letter-spacing="3.1" fill="#c4bfc8">SMOOTH SUMS     /     ONE INTEGER</text>
+<text x="54" y="135" font-size="72" font-weight="650" letter-spacing="-2">11,880,262,287</text>
+<text x="1144" y="53" font-size="20" text-anchor="end" fill="#c4bfc8">LEAN 4   /   PROVED</text>
+<g fill="#c4bfc8" font-size="23">
+<text x="56" y="183">How much larger can the biggest piece be?</text>
+</g>
+<g stroke="#38383f" stroke-width="2">
+<path d="M56 255v64M328 255v64M600 255v64M872 255v64M1144 255v64"/>
+</g>
+<path d="M55 286H629.8" stroke="#ff558d" stroke-width="7"/>
+<path d="M629.8 286H1144" stroke="#ffc21a" stroke-width="7"/>
+<g font-weight="600" font-size="26">
+<text x="419" y="245" text-anchor="end" fill="#ff6398">7/6 · Impossible</text>
+<path d="M419 260v25" stroke="#ff6398" stroke-width="2"/>
+<circle cx="419" cy="286" r="10" stroke="#ff6398" stroke-width="4" fill="#0d0d0f"/>
+<text x="630" y="245" fill="#ffc21a">2,560/2,187 · 16 pieces fit</text>
+<path d="M630 260v25" stroke="#ffc21a" stroke-width="2"/>
+<circle cx="630" cy="286" r="12" fill="#ffc21a" stroke="#0d0d0f" stroke-width="3"/>
+</g>
+<g font-size="21" fill="#cac7cf" text-anchor="middle">
+<text x="56" y="357">16%</text><text x="328" y="357">16.5%</text>
+<text x="600" y="357">17%</text><text x="872" y="357">17.5%</text>
+<text x="1144" y="357">18%</text>
+</g></g></svg>

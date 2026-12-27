@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Smooth Sums · When does one number become possible?</title>
+<style>
+:root{color-scheme:dark;--ink:#0d0d0f;--gold:#ffc21a;--pink:#ff6398;--soft:#c8c5ce;--line:#39393f}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--ink);color:#f4f1eb;font:17px/1.5 "Segoe UI",system-ui,sans-serif;max-width:1080px;padding:clamp(20px,4vw,48px) clamp(18px,5vw,58px) 60px;font-variant-numeric:tabular-nums}
+header,.row,.keys{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:15px;border-bottom:1px solid var(--line)}
+header,.small{font:13px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--soft)}
+a{color:inherit;text-underline-offset:4px}a:hover,summary:hover{color:var(--gold)}
+h1{font-size:clamp(33px,5vw,56px);line-height:1.04;letter-spacing:-.05em;font-weight:625;margin:30px 0 16px}
+h1 strong{display:block;font-size:clamp(40px,8.5vw,96px);letter-spacing:-.055em;font-weight:650}
+p{margin:10px 0;color:var(--soft);max-width:47em}
+#verdict{font-size:clamp(24px,3vw,34px);font-weight:620;letter-spacing:-.025em;color:var(--state)}
+#state{min-height:84px}
+#reason{margin:0;max-width:none}
+#graph{margin:20px 0 12px;position:relative;padding:0 12px}
+#track{height:122px;position:relative;cursor:crosshair;touch-action:pan-y}
+.bar{position:absolute;height:6px;top:61px;left:0;right:0;background:linear-gradient(to right,var(--pink) 0 var(--at),var(--gold) var(--at) 100%)}
+.tick{position:absolute;top:49px;bottom:40px;border-left:1px solid #52525d}
+.tick span{position:absolute;font-size:14px;white-space:nowrap;top:36px;color:var(--soft);transform:translateX(-50%)}
+#marker,#minimum{position:absolute;top:16px;left:var(--at);width:2px;height:53px;background:var(--gold);pointer-events:none}
+#marker{left:var(--pos);background:#fff;top:43px;height:44px;width:3px;transform:translateX(-50%)}
+#marker:after{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:12px;height:12px;border:4px solid white;border-radius:50%;background:var(--state)}
+#minimum span{position:absolute;top:-11px;left:10px;font-size:14px;color:var(--gold);white-space:nowrap}
+#range{opacity:0;position:absolute;inset:30px -10px 22px;width:calc(100% + 20px);height:70px;margin:0;cursor:ew-resize}
+#track:focus-within{outline:2px solid white;outline-offset:6px}
+.keys{justify-content:flex-start;gap:8px;margin:12px 0 15px}
+button{color:#f5f2ea;background:transparent;border:1px solid #595760;font:inherit;border-radius:6px;padding:9px 16px;cursor:pointer}
+button[aria-pressed=true]{border-color:#e9e5e0;background:#f4f1eb;color:var(--ink)}
+button:hover{border-color:var(--gold)}button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+label{cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+input[type=checkbox]{width:21px;height:21px;accent-color:var(--gold);margin:0}
+#current{font-size:20px;color:#fff;font-weight:600;letter-spacing:-.015em}
+.controls{margin:28px 0 18px}
+details{border-block:1px solid var(--line);margin:24px 0;padding:16px 0}
+summary{cursor:pointer;font-weight:600}
+#terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:5px 16px;padding:0}
+#terms li{list-style:none;padding:6px 0;border-bottom:2px solid var(--line);font-size:18px}
+#terms li:first-child,#terms li:last-child{border-color:var(--gold)}
+footer{color:var(--soft);font-size:15px}
+@media(max-width:600px){body{font-size:16px}.keys{gap:7px}button{padding:10px 11px;font-size:15px}#state{min-height:112px}#minimum span{font-size:12px;left:5px}#terms{grid-template-columns:repeat(2,minmax(0,1fr))}header{font-size:11px}.row{gap:8px}}
+</style>
+<header><span>Smooth Sums &nbsp; / &nbsp; One integer</span><a href="README.md">Proof collection</a></header>
+<main>
+<h1>Can you make <strong>11,880,262,287?</strong></h1>
+<p>Choose distinct whole numbers made by multiplying 2, 3 and 5, with 1 also allowed. How much bigger can the largest piece be than the smallest?</p>
+<div class="row controls"><span class="small">Allowed spread</span><output id="current" for="range"></output></div>
+<div id="graph">
+<div id="track"><div class="bar"></div><div id="minimum"><span>2,560/2,187</span></div><div id="marker"></div><input id="range" type="range" min="0" max="2000" step="1" value="667" aria-label="Allowed percentage spread between 16 and 18 percent"></div>
+<div class="row small"><span style="color:var(--pink)">Impossible</span><span style="color:var(--gold)">Possible</span></div>
+</div>
+<div class="row">
+<div class="keys" aria-label="Exact ratio choices">
+<button id="seven">7/6</button><button id="edge">Exact minimum</button><button id="wide">18%</button>
+</div>
+<label><input id="equal" type="checkbox" checked>Allow equality</label>
+</div>
+<div id="state" aria-live="polite"><div id="verdict"></div><p id="reason"></p></div>
+<details><summary>See the 16 pieces at the boundary</summary>
+<p>The smallest piece is 680,244,480. Divide the largest by it and the fraction reduces exactly to 2,560/2,187.</p>
+<ol id="terms"></ol><p id="sum"></p>
+</details>
+</main>
+<footer><p>Try <b>Exact minimum</b>, then switch equality off. The answer changes even though the ratio stays fixed.</p>
+<p>The <a href="six/lean/First7.lean">Lean theorem</a> concerns this one integer. It proves that no alternative sum can fit below the threshold. The <a href="six/negative/First7Sum.lean">sixteen-term sum</a> proves that equality suffices. The slider uses a step of 0.001 percentage points. The buttons use exact fractions.</p></footer>
+<noscript>Enable JavaScript locally to change the spread. At 7/6 the answer is no. At 2,560/2,187 it is yes if equality is allowed.</noscript>
+<script>
+const terms=[680244480,691200000,699840000,703125000,716636160,720000000,738112500,746496000,755827200,759375000,764411904,765275040,774840978,777600000,791015625,796262400];
+const el=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const ratio=(p,q)=>(p/q-1)*100;
+let pair=[7,6], mode='seven';
+for(let i=0;i<5;i++){
+  const t=document.createElement('div'); t.className='tick';t.style.left=(i*25)+'%';
+  const label=document.createElement('span');label.textContent=(16+i/2)+'%';t.append(label);el('track').prepend(t)
+}
+for(const v of terms){const li=document.createElement('li');li.textContent=fmt(v);el('terms').append(li)}
+el('sum').textContent='Sum = '+fmt(terms.reduce((x,y)=>x+y,0));
+document.body.style.setProperty('--at',(ratio(2560,2187)-16)*50+'%');
+function update(){
+ const [p,q]=pair, d=2187*p-2560*q, eq=el('equal').checked, yes=d>0||(eq&&d===0);
+ const percent=ratio(p,q), value=percent.toFixed(mode==='drag'?3:5)+'%';
+ const position=(percent-16)*50;
+ document.body.style.setProperty('--pos',position+'%');
+ document.body.style.setProperty('--state',yes?'var(--gold)':'var(--pink)');
+ el('current').textContent=(mode==='edge'?'2,560/2,187  ≈  ':mode==='seven'?'7/6  ≈  ':'')+value;
+ el('range').value=Math.round(position*20);el('range').setAttribute('aria-valuetext',el('current').textContent);
+ for(const id of ['seven','edge','wide'])el(id).setAttribute('aria-pressed',mode===id);
+ el('verdict').textContent=yes?'Yes. Sixteen pieces fit.':'No sum fits.';
+ el('reason').textContent=d===0?(eq?'The largest piece reaches the limit exactly.':'The best possible sum needs equality. The strict rule excludes it.'):yes?'The same sixteen pieces still fit with room to spare.':'Even the best possible choice needs about 17.05533% room.';
+}
+function choose(id,p,q){mode=id;pair=[p,q];update()}
+el('seven').onclick=()=>choose('seven',7,6);
+el('edge').onclick=()=>choose('edge',2560,2187);
+el('wide').onclick=()=>choose('wide',118,100);
+el('range').oninput=e=>choose('drag',116000+Number(e.target.value),100000);
+el('equal').onchange=update;
+update();
+</script>
+</html>

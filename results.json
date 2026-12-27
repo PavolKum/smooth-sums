@@ -1,0 +1,1066 @@
+{
+  "version": 1,
+  "lean": "4.24.0",
+  "definition": "Nonempty sum of distinct positive integers 2^i 3^j 5^k, with nonnegative exponents. A ratio is [numerator, denominator]. Compare largest/smallest to the ratio using <= for inclusive and < for strict.",
+  "scope": "Selected statements. Only complete records classify every positive exception at a ratio. Assumptions list external coverage premises. See README-AGENTS.md for build procedures.",
+  "results": [
+    {
+      "scope": "complete",
+      "source": "four-thirds/Result.lean",
+      "theorem": "E43.result",
+      "claim": "All positive exceptions, their count and greatest member.",
+      "assumptions": [],
+      "ratio": [
+        4,
+        3
+      ],
+      "rule": "inclusive",
+      "count": 1547,
+      "last_exception": 85211,
+      "exceptions": "four-thirds/exceptions.txt"
+    },
+    {
+      "scope": "complete",
+      "source": "five-four/lean/Final54.lean",
+      "theorem": "E54.final",
+      "claim": "All positive exceptions, their count and greatest member.",
+      "assumptions": [],
+      "ratio": [
+        5,
+        4
+      ],
+      "rule": "inclusive",
+      "count": 72206,
+      "last_exception": 4820631,
+      "exceptions": "five-four/exceptions_54.txt"
+    },
+    {
+      "scope": "single_failure",
+      "source": "six/negative/Closed.lean",
+      "theorem": "Reject.Closed.lastFails",
+      "claim": "This individual integer has no representation under this rule.",
+      "assumptions": [],
+      "ratio": [
+        6,
+        5
+      ],
+      "rule": "inclusive",
+      "target": 261669009
+    },
+    {
+      "scope": "single_failure",
+      "source": "six/negative/Strict.lean",
+      "theorem": "Reject.Strict.lastFails",
+      "claim": "This individual integer has no representation under this rule.",
+      "assumptions": [],
+      "ratio": [
+        6,
+        5
+      ],
+      "rule": "strict",
+      "target": 456252876
+    },
+    {
+      "scope": "single_failure",
+      "source": "six/negative/Forecast.lean",
+      "theorem": "Reject.Forecast.lastFails",
+      "claim": "This individual integer has no representation under this rule.",
+      "assumptions": [],
+      "ratio": [
+        19,
+        16
+      ],
+      "rule": "inclusive",
+      "target": 1022636151
+    },
+    {
+      "scope": "single_failure",
+      "source": "six/negative/NextProbe.lean",
+      "theorem": "Reject.NextProbe.lastFails",
+      "claim": "This individual integer has no representation under this rule.",
+      "assumptions": [],
+      "ratio": [
+        13,
+        11
+      ],
+      "rule": "inclusive",
+      "target": 2006911699
+    },
+    {
+      "scope": "single_failure",
+      "source": "six/negative/Seven.lean",
+      "theorem": "Reject.Seven.lastFails",
+      "claim": "This individual integer has no representation under this rule.",
+      "assumptions": [],
+      "ratio": [
+        7,
+        6
+      ],
+      "rule": "inclusive",
+      "target": 11880262287
+    },
+    {
+      "scope": "single_failure",
+      "source": "six/negative/Open32.lean",
+      "theorem": "Reject.Open32.lastFails",
+      "claim": "This individual integer has no representation under this rule.",
+      "assumptions": [],
+      "ratio": [
+        32,
+        27
+      ],
+      "rule": "strict",
+      "target": 2006911699
+    },
+    {
+      "scope": "single_failure",
+      "source": "six/negative/Closed32.lean",
+      "theorem": "Reject.Closed32.lastFails",
+      "claim": "This individual integer has no representation under this rule.",
+      "assumptions": [],
+      "ratio": [
+        32,
+        27
+      ],
+      "rule": "inclusive",
+      "target": 1286450487
+    },
+    {
+      "scope": "single_failure",
+      "source": "six/negative/TightRej.lean",
+      "theorem": "Reject.TightRej.lastFails",
+      "claim": "This individual integer has no representation under this rule.",
+      "assumptions": [],
+      "ratio": [
+        729,
+        625
+      ],
+      "rule": "strict",
+      "target": 1354
+    },
+    {
+      "scope": "single_failure",
+      "source": "six/negative/RightRej.lean",
+      "theorem": "Reject.RightRej.lastFails",
+      "claim": "This individual integer has no representation under this rule.",
+      "assumptions": [],
+      "ratio": [
+        7,
+        6
+      ],
+      "rule": "inclusive",
+      "target": 8878969
+    },
+    {
+      "scope": "single_failure",
+      "source": "six/negative/Strict69.lean",
+      "theorem": "Reject.Strict69.lastFails",
+      "claim": "This individual integer has no representation under this rule.",
+      "assumptions": [],
+      "ratio": [
+        5,
+        4
+      ],
+      "rule": "strict",
+      "target": 69
+    },
+    {
+      "scope": "single_failure",
+      "source": "six/negative/Toy.lean",
+      "theorem": "Reject.Toy.lastFails",
+      "claim": "This individual integer has no representation under this rule.",
+      "assumptions": [],
+      "ratio": [
+        3,
+        2
+      ],
+      "rule": "inclusive",
+      "target": 773
+    },
+    {
+      "scope": "single_failure",
+      "source": "six/negative/Break7.lean",
+      "theorem": "Reject.Break7.lastFails",
+      "claim": "This individual integer has no representation under this rule.",
+      "assumptions": [],
+      "ratio": [
+        2560,
+        2187
+      ],
+      "rule": "strict",
+      "target": 11880262287
+    },
+    {
+      "scope": "witness",
+      "source": "six/negative/Neighbors.lean",
+      "theorem": "Reject.Neighbors.closedLeft",
+      "claim": "The displayed terms form an admissible sum.",
+      "assumptions": [],
+      "ratio": [
+        6,
+        5
+      ],
+      "rule": "inclusive",
+      "target": 261669008,
+      "terms": [
+        13996800,
+        14155776,
+        14171760,
+        14745600,
+        14762250,
+        15116544,
+        15187500,
+        15360000,
+        15552000,
+        15625000,
+        15728640,
+        15925248,
+        15943230,
+        16000000,
+        16200000,
+        16402500,
+        16796160
+      ]
+    },
+    {
+      "scope": "witness",
+      "source": "six/negative/Neighbors.lean",
+      "theorem": "Reject.Neighbors.closedRight",
+      "claim": "The displayed terms form an admissible sum.",
+      "assumptions": [],
+      "ratio": [
+        6,
+        5
+      ],
+      "rule": "inclusive",
+      "target": 261669010,
+      "terms": [
+        14929920,
+        15000000,
+        15187500,
+        15360000,
+        15552000,
+        15925248,
+        15943230,
+        16402500,
+        16588800,
+        16777216,
+        16796160,
+        16875000,
+        17006112,
+        17694720,
+        17714700,
+        17915904
+      ]
+    },
+    {
+      "scope": "witness",
+      "source": "six/negative/Neighbors.lean",
+      "theorem": "Reject.Neighbors.strictLeft",
+      "claim": "The displayed terms form an admissible sum.",
+      "assumptions": [],
+      "ratio": [
+        6,
+        5
+      ],
+      "rule": "strict",
+      "target": 456252875,
+      "terms": [
+        22118400,
+        22143375,
+        22394880,
+        22500000,
+        22674816,
+        23328000,
+        23437500,
+        23619600,
+        23887872,
+        24000000,
+        24300000,
+        24576000,
+        24883200,
+        25000000,
+        25165824,
+        25194240,
+        25509168,
+        25600000,
+        25920000
+      ]
+    },
+    {
+      "scope": "witness",
+      "source": "six/negative/Neighbors.lean",
+      "theorem": "Reject.Neighbors.strictRight",
+      "claim": "The displayed terms form an admissible sum.",
+      "assumptions": [],
+      "ratio": [
+        6,
+        5
+      ],
+      "rule": "strict",
+      "target": 456252877,
+      "terms": [
+        27993600,
+        28311552,
+        28343520,
+        28697814,
+        29296875,
+        29524500,
+        29859840,
+        30375000,
+        31104000,
+        31457280,
+        31492800,
+        31850496,
+        32000000,
+        32768000,
+        33177600
+      ]
+    },
+    {
+      "scope": "witness",
+      "source": "six/negative/Neighbors.lean",
+      "theorem": "Reject.Neighbors.probeLeft",
+      "claim": "The displayed terms form an admissible sum.",
+      "assumptions": [],
+      "ratio": [
+        19,
+        16
+      ],
+      "rule": "inclusive",
+      "target": 1022636150,
+      "terms": [
+        52428800,
+        52734375,
+        53084160,
+        53747712,
+        54000000,
+        54675000,
+        55987200,
+        56623104,
+        56687040,
+        56953125,
+        57395628,
+        57600000,
+        58593750,
+        58982400,
+        59719680,
+        60466176,
+        60750000,
+        62208000
+      ]
+    },
+    {
+      "scope": "witness",
+      "source": "six/negative/Neighbors.lean",
+      "theorem": "Reject.Neighbors.probeRight",
+      "claim": "The displayed terms form an admissible sum.",
+      "assumptions": [],
+      "ratio": [
+        19,
+        16
+      ],
+      "rule": "inclusive",
+      "target": 1022636152,
+      "terms": [
+        55296000,
+        56623104,
+        56687040,
+        56953125,
+        57395628,
+        58320000,
+        58593750,
+        58982400,
+        59049000,
+        61440000,
+        61509375,
+        62208000,
+        62914560,
+        63281250,
+        63772920,
+        64000000,
+        65610000
+      ]
+    },
+    {
+      "scope": "witness",
+      "source": "six/negative/Neighbors.lean",
+      "theorem": "Reject.Neighbors.rescuedByEquality",
+      "claim": "The displayed terms form an admissible sum.",
+      "assumptions": [],
+      "ratio": [
+        6,
+        5
+      ],
+      "rule": "inclusive",
+      "target": 456252876,
+      "terms": [
+        26214400,
+        26244000,
+        26542080,
+        26572050,
+        27000000,
+        27648000,
+        28125000,
+        28311552,
+        28697814,
+        28800000,
+        29491200,
+        29524500,
+        30000000,
+        30375000,
+        31250000,
+        31457280
+      ]
+    },
+    {
+      "scope": "witness",
+      "source": "six/negative/NextNeighbors.lean",
+      "theorem": "Reject.NextNeighbors.nextLeft",
+      "claim": "The displayed terms form an admissible sum.",
+      "assumptions": [],
+      "ratio": [
+        13,
+        11
+      ],
+      "rule": "inclusive",
+      "target": 2006911698,
+      "terms": [
+        93750000,
+        94371840,
+        94478400,
+        94921875,
+        95551488,
+        95659380,
+        96000000,
+        97200000,
+        97656250,
+        98304000,
+        100000000,
+        100663296,
+        102515625,
+        103680000,
+        104857600,
+        106168320,
+        106288200,
+        107495424,
+        108000000,
+        109350000
+      ]
+    },
+    {
+      "scope": "witness",
+      "source": "six/negative/NextNeighbors.lean",
+      "theorem": "Reject.NextNeighbors.nextRight",
+      "claim": "The displayed terms form an admissible sum.",
+      "assumptions": [],
+      "ratio": [
+        13,
+        11
+      ],
+      "rule": "inclusive",
+      "target": 2006911700,
+      "terms": [
+        93312000,
+        93750000,
+        94478400,
+        94921875,
+        95551488,
+        96000000,
+        97200000,
+        97656250,
+        98415000,
+        99532800,
+        100663296,
+        101250000,
+        102036672,
+        102515625,
+        104857600,
+        105468750,
+        106168320,
+        106288200,
+        107495424,
+        109350000
+      ]
+    },
+    {
+      "scope": "witness",
+      "source": "six/negative/SevenNeighbors.lean",
+      "theorem": "Reject.SevenNeighbors.sevenLeft",
+      "claim": "The displayed terms form an admissible sum.",
+      "assumptions": [],
+      "ratio": [
+        7,
+        6
+      ],
+      "rule": "inclusive",
+      "target": 11880262286,
+      "terms": [
+        583200000,
+        585937500,
+        589824000,
+        590490000,
+        597196800,
+        600000000,
+        603979776,
+        607500000,
+        614400000,
+        622080000,
+        625000000,
+        629856000,
+        637009920,
+        648000000,
+        663552000,
+        664301250,
+        671088640,
+        671846400,
+        675000000
+      ]
+    },
+    {
+      "scope": "witness",
+      "source": "six/negative/SevenNeighbors.lean",
+      "theorem": "Reject.SevenNeighbors.sevenRight",
+      "claim": "The displayed terms form an admissible sum.",
+      "assumptions": [],
+      "ratio": [
+        7,
+        6
+      ],
+      "rule": "inclusive",
+      "target": 11880262288,
+      "terms": [
+        455625000,
+        459165024,
+        460800000,
+        471859200,
+        474609375,
+        477757440,
+        478296900,
+        480000000,
+        483729408,
+        486000000,
+        488281250,
+        491520000,
+        492075000,
+        503316480,
+        503884800,
+        506250000,
+        509607936,
+        512000000,
+        512578125,
+        518400000,
+        524880000,
+        527343750,
+        530841600,
+        531441000
+      ]
+    },
+    {
+      "scope": "witness",
+      "source": "six/negative/JumpNeighbors.lean",
+      "theorem": "Reject.JumpNeighbors.open32Left",
+      "claim": "The displayed terms form an admissible sum.",
+      "assumptions": [],
+      "ratio": [
+        32,
+        27
+      ],
+      "rule": "strict",
+      "target": 2006911698,
+      "terms": [
+        93750000,
+        94371840,
+        94478400,
+        94921875,
+        95551488,
+        95659380,
+        96000000,
+        97200000,
+        97656250,
+        98304000,
+        100000000,
+        100663296,
+        102515625,
+        103680000,
+        104857600,
+        106168320,
+        106288200,
+        107495424,
+        108000000,
+        109350000
+      ]
+    },
+    {
+      "scope": "witness",
+      "source": "six/negative/JumpNeighbors.lean",
+      "theorem": "Reject.JumpNeighbors.open32Right",
+      "claim": "The displayed terms form an admissible sum.",
+      "assumptions": [],
+      "ratio": [
+        32,
+        27
+      ],
+      "rule": "strict",
+      "target": 2006911700,
+      "terms": [
+        93312000,
+        93750000,
+        94478400,
+        94921875,
+        95551488,
+        96000000,
+        97200000,
+        97656250,
+        98415000,
+        99532800,
+        100663296,
+        101250000,
+        102036672,
+        102515625,
+        104857600,
+        105468750,
+        106168320,
+        106288200,
+        107495424,
+        109350000
+      ]
+    },
+    {
+      "scope": "witness",
+      "source": "six/negative/JumpNeighbors.lean",
+      "theorem": "Reject.JumpNeighbors.closed32Left",
+      "claim": "The displayed terms form an admissible sum.",
+      "assumptions": [],
+      "ratio": [
+        32,
+        27
+      ],
+      "rule": "inclusive",
+      "target": 1286450486,
+      "terms": [
+        62985600,
+        63281250,
+        63700992,
+        63772920,
+        64000000,
+        65536000,
+        65610000,
+        66355200,
+        66430125,
+        67500000,
+        68024448,
+        68343750,
+        69120000,
+        69984000,
+        70858800,
+        71663616,
+        71744535,
+        73728000,
+        73811250
+      ]
+    },
+    {
+      "scope": "witness",
+      "source": "six/negative/JumpNeighbors.lean",
+      "theorem": "Reject.JumpNeighbors.closed32Right",
+      "claim": "The displayed terms form an admissible sum.",
+      "assumptions": [],
+      "ratio": [
+        32,
+        27
+      ],
+      "rule": "inclusive",
+      "target": 1286450488,
+      "terms": [
+        62208000,
+        62914560,
+        62985600,
+        63281250,
+        63772920,
+        65610000,
+        66430125,
+        67108864,
+        67184640,
+        67500000,
+        68024448,
+        68343750,
+        70312500,
+        70778880,
+        70858800,
+        71663616,
+        71744535,
+        72000000,
+        73728000
+      ]
+    },
+    {
+      "scope": "witness",
+      "source": "six/negative/JumpNeighbors.lean",
+      "theorem": "Reject.JumpNeighbors.rescuedAt32",
+      "claim": "The displayed terms form an admissible sum.",
+      "assumptions": [],
+      "ratio": [
+        32,
+        27
+      ],
+      "rule": "inclusive",
+      "target": 2006911699,
+      "terms": [
+        97200000,
+        97656250,
+        100000000,
+        101250000,
+        102036672,
+        102400000,
+        102515625,
+        103680000,
+        104857600,
+        104976000,
+        105468750,
+        106168320,
+        106288200,
+        107495424,
+        110592000,
+        111974400,
+        113246208,
+        113906250,
+        115200000
+      ]
+    },
+    {
+      "scope": "witness",
+      "source": "six/negative/First7Sum.lean",
+      "theorem": "Reject.First7Sum.atLimit",
+      "claim": "The displayed terms form an admissible sum.",
+      "assumptions": [],
+      "ratio": [
+        2560,
+        2187
+      ],
+      "rule": "inclusive",
+      "target": 11880262287,
+      "terms": [
+        680244480,
+        691200000,
+        699840000,
+        703125000,
+        716636160,
+        720000000,
+        738112500,
+        746496000,
+        755827200,
+        759375000,
+        764411904,
+        765275040,
+        774840978,
+        777600000,
+        791015625,
+        796262400
+      ]
+    },
+    {
+      "scope": "single_threshold",
+      "source": "six/lean/First7.lean",
+      "theorem": "First7.closedRule",
+      "claim": "For rational r with positive denominator this integer is representable exactly when r >= 2560/2187.",
+      "assumptions": [],
+      "target": 11880262287,
+      "critical_ratio": [
+        2560,
+        2187
+      ],
+      "comparison": ">=",
+      "rule": "inclusive"
+    },
+    {
+      "scope": "single_threshold",
+      "source": "six/lean/First7.lean",
+      "theorem": "First7.openRule",
+      "claim": "For rational r with positive denominator this integer is representable exactly when r > 2560/2187.",
+      "assumptions": [],
+      "target": 11880262287,
+      "critical_ratio": [
+        2560,
+        2187
+      ],
+      "comparison": ">",
+      "rule": "strict"
+    },
+    {
+      "scope": "finite_subset",
+      "source": "six/lean/LateJoin.lean",
+      "theorem": "Descent.all149",
+      "claim": "Each of these 149 distinct integers fails. The list makes no exhaustiveness claim.",
+      "assumptions": [],
+      "ratio": [
+        7,
+        6
+      ],
+      "rule": "inclusive",
+      "targets": [
+        64783031,
+        115364953,
+        122771959,
+        129566062,
+        138420691,
+        194349093,
+        346094859,
+        368315877,
+        388698186,
+        415262073,
+        583047279,
+        651760793,
+        919154701,
+        932029843,
+        939979409,
+        1038284577,
+        1039902469,
+        1040333329,
+        1042179457,
+        1102134559,
+        1104947631,
+        1159760201,
+        1164190711,
+        1166094558,
+        1245786219,
+        1303521586,
+        1320029143,
+        1401327421,
+        1558605901,
+        1749141837,
+        1864059686,
+        1872421661,
+        1955282379,
+        2084358914,
+        2085684209,
+        2340328789,
+        2341268939,
+        2465306071,
+        2757464103,
+        2796089529,
+        2802654842,
+        2819938227,
+        3090197959,
+        3114853731,
+        3117211802,
+        3119707407,
+        3120999987,
+        3306403677,
+        3314842893,
+        3479280603,
+        3479437997,
+        3481489789,
+        3492572133,
+        3498283674,
+        3724041077,
+        3728119372,
+        3730783997,
+        3736094327,
+        3737358657,
+        3744843322,
+        3910564758,
+        3960087429,
+        4116008071,
+        4117924027,
+        4119117367,
+        4151035807,
+        4168717828,
+        4171368418,
+        4202034469,
+        4203982263,
+        4411914127,
+        4428033397,
+        4432639423,
+        4675817703,
+        4678392751,
+        4680657578,
+        4682537878,
+        4686716887,
+        4699400959,
+        4930612142,
+        5246513927,
+        5247425511,
+        5592179058,
+        5617264983,
+        5836985543,
+        5865847137,
+        8207028431,
+        8232016142,
+        8235848054,
+        8238234734,
+        8272392309,
+        8302071614,
+        8333836061,
+        8336184791,
+        8337435656,
+        8342736836,
+        8348694611,
+        8404068938,
+        8407964526,
+        8459814681,
+        8761680653,
+        8823828254,
+        8856066794,
+        8865278846,
+        9265039411,
+        9270593877,
+        9315785209,
+        9320097173,
+        9341128163,
+        9341667733,
+        9344561193,
+        9347752883,
+        9351111773,
+        9351635406,
+        9354006131,
+        9356785502,
+        9358675961,
+        9359122221,
+        9361315156,
+        9362999961,
+        9365075756,
+        9373433774,
+        9390353501,
+        9394352863,
+        9398801918,
+        9861224284,
+        9871550611,
+        9919211031,
+        9932439211,
+        9944528679,
+        10409842981,
+        10413683941,
+        10437841809,
+        10438313991,
+        10444469367,
+        10477716399,
+        10493027854,
+        10494851022,
+        10552118407,
+        10558150159,
+        11172123231,
+        11184358116,
+        11192351991,
+        11208282981,
+        11212075971,
+        11234529966,
+        11673971086,
+        11731694274,
+        11880262287
+      ]
+    },
+    {
+      "scope": "equivalence",
+      "source": "six/lean/Join.lean",
+      "theorem": "Join.strict_iff_closed",
+      "claim": "The strict and inclusive 7/6 rules agree on every total.",
+      "assumptions": [],
+      "ratio": [
+        7,
+        6
+      ]
+    },
+    {
+      "scope": "single_threshold",
+      "source": "six/lean/SharpEnd.lean",
+      "theorem": "Plateau.forced",
+      "claim": "No smaller inclusive rational spread admits 1354. Plateau.witness gives the sum at equality.",
+      "assumptions": [],
+      "target": 1354,
+      "critical_ratio": [
+        729,
+        625
+      ],
+      "comparison": ">=",
+      "rule": "inclusive",
+      "witness_theorem": "Plateau.witness",
+      "terms": [
+        625,
+        729
+      ]
+    },
+    {
+      "scope": "witness",
+      "source": "six/lean/SharpRange.lean",
+      "theorem": "Plateau.rightWitness",
+      "claim": "The displayed terms form an admissible sum.",
+      "assumptions": [],
+      "ratio": [
+        4782969,
+        4096000
+      ],
+      "rule": "inclusive",
+      "target": 8878969,
+      "terms": [
+        4096000,
+        4782969
+      ]
+    },
+    {
+      "scope": "conditional",
+      "source": "six/lean/CloseSeven.lean",
+      "theorem": "Join.last7",
+      "claim": "If both coverage premises hold, 11880262287 is the last exception at 7/6.",
+      "assumptions": [
+        "Oct.Four.Initial",
+        "Join.Middle 11880262287"
+      ]
+    },
+    {
+      "scope": "conditional",
+      "source": "six/lean/SharpRange.lean",
+      "theorem": "Plateau.exactInterval",
+      "claim": "Under the same premises, the inclusive positive rational ratios giving exactly the 7/6 set are 729/625 <= r < 4782969/4096000.",
+      "assumptions": [
+        "Oct.Four.Initial",
+        "Join.Middle 11880262287"
+      ]
+    },
+    {
+      "scope": "conditional",
+      "source": "six/lean/SevenEnd.lean",
+      "theorem": "Oct.Four.tail",
+      "claim": "The inclusive 7/6 rule covers every total from 365897128500 given the three bands.",
+      "assumptions": [
+        "Oct.Four.Initial"
+      ]
+    },
+    {
+      "scope": "conditional",
+      "source": "six/lean/Tight.lean",
+      "theorem": "Oct.Tight.tail",
+      "claim": "The inclusive 729/625 rule covers every total from 365897128500 given the three bands.",
+      "assumptions": [
+        "Oct.Four.Initial"
+      ]
+    },
+    {
+      "scope": "conditional",
+      "source": "six/lean/Final65.lean",
+      "theorem": "Oct.Final65.tail65half",
+      "claim": "The inclusive 6/5 rule covers every total from 100723623954 given ten half-bands.",
+      "assumptions": [
+        "Final65 finite half-band hypothesis"
+      ]
+    },
+    {
+      "scope": "conditional",
+      "source": "six/lean/StrictFinal.lean",
+      "theorem": "Oct.StrictFinal.tail65half",
+      "claim": "The strict 6/5 rule covers every total from 163543946657 given nine half-bands.",
+      "assumptions": [
+        "StrictFinal finite half-band hypothesis"
+      ]
+    },
+    {
+      "scope": "conditional",
+      "source": "six/lean/WindowEnd.lean",
+      "theorem": "Oct.Windows.tail",
+      "claim": "The inclusive 13/11 rule covers every total from 654776039446 given nine bands.",
+      "assumptions": [
+        "Oct.Windows.FiniteBands"
+      ]
+    }
+  ]
+}
