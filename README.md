@@ -1,12 +1,16 @@
 # Smooth Sums · Distinct 5-smooth integers with bounded ratios
 
+**At 7/6 the last impossible sum is 11,880,262,287. Every larger integer works.** Lean now proves both parts, including the two finite coverage results left open in v1.0.0.
+
+[Read the four theorems](seven-six/ReplayResult.lean) · [Proof ZIP and checksum](https://github.com/PavolKum/smooth-sums/releases/tag/v1.1.0) · [Replay guide](seven-six/README.md) · [Agent README](README-AGENTS.md)
+
 How close in size can the pieces of a sum be? Pick different positive integers made by multiplying 2, 3 and 5, in any combination. You may use 1. Each piece can appear only once.
 
 Try **69 = 20 + 24 + 25**. The largest piece is exactly 25% bigger than the smallest. Allow that much room and the sum works. Require even a little less and **no choice of pieces works**. [Lean checks the exclusion](six/negative/Strict69.lean).
 
 [![For the target 11,880,262,287, a spread of 7/6 fails. At exactly 2560/2187 a sum of sixteen terms works.](figures/threshold.svg)](Explore.html)
 
-[Interactive graph · open Explore.html from the proof ZIP](Explore.html) · [Proof guide for people and agents](README-AGENTS.md) · [Machine-readable results](results.json) · [Research Notes](https://github.com/PavolKum/research-notes)
+[Interactive graph · open Explore.html from a checkout](Explore.html) · [Machine-readable results](results.json) · [Research Notes](https://github.com/PavolKum/research-notes)
 
 ## When do the gaps end?
 
@@ -16,8 +20,9 @@ Allow a largest term at most **4/3** of the smallest. The number 85,211 cannot b
 |---|---:|---:|---:|---|
 | 4/3 | [1,547](four-thirds/exceptions.txt) | 85,211 | 85,212 | [E43.result](four-thirds/Result.lean) |
 | 5/4 | [72,206](five-four/exceptions_54.txt) | 4,820,631 | 4,820,632 | [E54.final](five-four/lean/Final54.lean) |
+| 7/6 | Count outside this proof | 11,880,262,287 | 11,880,262,288 | [SmoothSums.cutoff](seven-six/ReplayResult.lean) |
 
-Both theorems classify the **entire** exception set and prove the count and maximum in Lean 4.24.0. The Python files let you inspect the decimal lists and replay the proofs. Each theorem stands independently of those files.
+The 4/3 and 5/4 results classify the entire exception set, including the count. At 7/6 the proof establishes the exact cutoff for both the inclusive and strict rules. All three cutoffs were checked with Lean 4.24.0.
 
 ## The exact tipping point for one number
 
@@ -25,17 +30,19 @@ For **11,880,262,287**, a spread of 7/6 is too small. The precise minimum ratio 
 
 A second proof rules out [149 distinct totals at 7/6](six/lean/LateJoin.lean). These are individual exclusions. The list is incomplete. The [agent guide](README-AGENTS.md) also points to individual failures and successful sums at 6/5, 19/16, 32/27 and 13/11.
 
-### Two theorems with conditions
+## How far can 7/6 move?
 
-There is a separate question about **all** totals. Under two finite coverage assumptions, Lean proves that 11,880,262,287 is the [last gap at 7/6](six/lean/CloseSeven.lean). Under the same assumptions, [exactly this interval](six/lean/SharpRange.lean) of inclusive rational bounds gives the same set of sums as 7/6.
+Tighten the rule from 7/6 to 729/625 and **every attainable total stays attainable**. Tighten any further and 1,354 drops out. Lean proves that [exactly this interval](seven-six/ReplayResult.lean) of inclusive rational bounds gives the same set of sums as 7/6.
 
 > 729/625 ≤ r < 4,782,969/4,096,000
 
-One assumption covers 354,016,866,212 consecutive integers. The other concerns three overlapping bands reaching 925,655,039,999. **This release does not prove those assumptions in Lean.** The separate arithmetic runs are outside this proof package. The proof of impossibility for one integer stands independently of the claims about all greater integers.
+At the excluded right endpoint, 4,096,000 + 4,782,969 makes 8,878,969 possible. The tipping point for that number comes earlier than the one in the graph above.
+
+The [middle proof](seven-six/MiddleDone.lean) covers the gap above the last exception. The [upper proof](seven-six/InitialDone.lean) verifies three starting groups and carries the argument to infinity. A clean offline Linux build reproduced all 4,851 modules of the 7/6 proof after the Windows build.
 
 ## Check the work
 
-Download the [proof package](https://github.com/PavolKum/smooth-sums/releases/tag/v1.0.0) or clone the repository. From its root, with Python 3.10+ and Lean 4.24.0 on PATH, run
+For the [standalone 7/6 proof ZIP](https://github.com/PavolKum/smooth-sums/releases/tag/v1.1.0), extract it and run `python -I -B source_replay.py 4`. Allow hours for the full check. For a quick check of the Git checkout, use Python 3.10+ and Lean 4.24.0 on PATH from the repository root.
 
 ```sh
 python -I -B verify.py

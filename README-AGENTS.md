@@ -1,6 +1,12 @@
-# Verification guide · Smooth Sums v1.0.0
+# Verification guide · Smooth Sums v1.1.0
 
-Start with the [visual overview](README.md) or parse [results.json](results.json). Each selected statement has a relative source path, a Lean declaration, a scope and a list of external hypotheses. Read the actual signature before quoting a result.
+Start with the [visual overview](README.md) or parse [results.json](results.json). Each selected statement has a relative source path, a Lean declaration, a scope and a list of hypotheses. Read the actual signature before quoting a result.
+
+## Reproduce the unconditional 7/6 result
+
+The entry point is [seven-six/ReplayResult.lean](seven-six/ReplayResult.lean). The four final declarations in namespace `SmoothSums` are `cutoff`, `strictCutoff`, `sameTotals` and `cutoffAtLower`. They report only propext, Classical.choice and Quot.sound. The 7/6 count is outside their scope.
+
+Download the [ZIP and checksum](https://github.com/PavolKum/smooth-sums/releases/tag/v1.1.0), check the SHA-256, then extract. Run `python -I -B source_replay.py --files` for integrity and `python -I -B source_replay.py 4` for the kernel build. From Git, use `python -I -B seven-six/prepare.py 4` to restore the flat module layout and run the same driver. Require exit zero, the four expected statements and axiom lists, and the final line `PASS ReplayResult 4851 modules`. See [the full guide](seven-six/README.md).
 
 ## Definitions
 
@@ -13,12 +19,14 @@ In [Reject.Fits](six/negative/Reject.lean) the third argument is 0 for inclusive
 | Scope in JSON | Meaning |
 |---|---|
 | complete | All positive failures, their number and maximum. Only inclusive 4/3 and 5/4 qualify. |
+| cutoff | Exact last exception and coverage of all larger integers. No census is asserted. |
+| ratio_interval | Necessary and sufficient inclusive rational bounds for identical sets of attainable totals. |
 | single_failure | Exclusion of one integer. A declaration named lastFails alone proves no maximality. |
 | witness | One explicit sum with the stated bound. |
 | single_threshold | Exact change for a single target. Positive rational denominator required. |
 | finite_subset | Every listed integer fails. No completeness conclusion. |
 | equivalence | Both rules have identical membership at the indicated ratio. |
-| conditional | A formal implication. Its listed coverage assumptions are external to this release. |
+| conditional | An intermediate implication with the local premises listed in its type. The final 7/6 theorems discharge both. |
 
 A successful replay checks proofs with the Lean kernel. The standard axioms used across the proofs are propext, Classical.choice and Quot.sound. No external interval computation is installed as an axiom. Source digests detect file changes. The JSON, display, decimal lists and Python checks are aids to inspection.
 
@@ -35,7 +43,7 @@ python -I -B six/replay.py quick
 
 The first checks the manifest, declaration references, exception lists and explicit examples. It does not call Lean. The second runs the checker, selected small cases, the sixteen-term sum and a deliberately false certificate in [TrueSum.lean.fail](six/negative/TrueSum.lean.fail). The checker must reject the assertion that 69 fails under inclusive 5/4. The quick path omits the long computations.
 
-## Full replays
+## Earlier results and supporting replays
 
 These commands start fresh builds. Files in build-* are local scratch. Keep the three proof trees separate because they reuse some module names. Time and memory vary. A timeout is inconclusive. To extend the replay drivers' timeout limits without editing source files, set the environment variable `SUMS_TIMEOUT_SCALE` to an integer multiplier such as 3. The serial 5/4 replay has no built-in time limit.
 
@@ -51,11 +59,13 @@ These commands start fresh builds. Files in build-* are local scratch. Keep the 
 | `python -I -B six/replay.py joined` | [Join.last7](six/lean/CloseSeven.lean), both conventions and the individual negative proof with successful neighbors |
 | `python -I -B six/replay.py interval` | [Plateau.exactInterval](six/lean/SharpRange.lean) and both endpoint examples |
 
-For all the six/ stages use `python -I -B six/replay.py all`. This includes the quick path. Use the root commands above separately for 4/3 and 5/4. The short check can finish in minutes. Budget hours for all modules on one CPU thread.
+For all the six/ stages use `python -I -B six/replay.py all`. This covers the v1.0.0 components and omits the new finite proofs. Use the seven-six/ instructions above for the full 7/6 result. Run the separate commands above for 4/3 and 5/4.
 
 The late proof generator takes [63 integers](six/evidence/late7.txt) as goals and supplies untrusted lists to [Reject.Many](six/negative/Many.lean). Lean checks coverage of the possible terms and eliminates every candidate subset. The proof of [multiplication](six/lean/Descend.lean) gives further exclusions by contraposition. The resulting 149 include the 63 original targets. [LateJoin](six/lean/LateJoin.lean) imports generated modules, so compiling it alone will fail. The driver also splits large sources into imports at declaration boundaries to control peak memory.
 
-## Explicit coverage premises
+## How the coverage premises are handled
+
+[InitialDone](seven-six/InitialDone.lean) and [MiddleDone](seven-six/MiddleDone.lean) discharge the following two 7/6 premises. [LastDone](seven-six/LastDone.lean) and [SharpDone](seven-six/SharpDone.lean) apply the resulting theorems. The 6/5 and 13/11 implications below retain their own assumptions.
 
 * [Oct.Four.Initial](six/lean/SevenEnd.lean) requires each target in three finite intervals to be expressible using a single listed window for its group. The chosen window can depend on the target. See [the lists](six/lean/SevenLists.lean).
 * [Join.Middle 11880262287](six/lean/Join.lean) requires coverage of every integer from 11,880,262,288 through 365,897,128,499. [Join.reduction](six/lean/FirstFailure.lean) reduces which targets need direct checking. It does not prove that the checks succeed.

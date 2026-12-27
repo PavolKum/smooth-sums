@@ -1,0 +1,16 @@
+import Zone480_216878739_2097152_0_77
+import Zone480_216878739_2097152_77_151
+import Zone480_216878739_2097152_151_227
+import Zone480_216878739_2097152_227_301
+import Zone480_216878739_2097152_301_377
+import Zone480_216878739_2097152_377_451
+import Zone480_216878739_2097152_451_480
+set_option autoImplicit false
+set_option maxHeartbeats 6000000
+namespace Oct.Bridge.Mid480_216878739_2097152
+theorem rectangle : Rect 480 216878739 2097152 0 480 := (glue (glue (glue Zone480_216878739_2097152_0_77.covered Zone480_216878739_2097152_77_151.covered) (glue Zone480_216878739_2097152_151_227.covered Zone480_216878739_2097152_227_301.covered)) (glue (glue Zone480_216878739_2097152_301_377.covered Zone480_216878739_2097152_377_451.covered) Zone480_216878739_2097152_451_480.covered))
+theorem covered : Span 104101794720 105108427680 :=
+  consecutive (by decide) rectangle
+#check covered
+#print axioms covered
+end Oct.Bridge.Mid480_216878739_2097152

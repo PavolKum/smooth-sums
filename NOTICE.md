@@ -2,7 +2,7 @@
 
 Code and proofs were produced and checked by AI systems. Directed by Pavol Kumorovitz.
 
-The [MIT licence](LICENSE) covers the original code, Lean sources and documentation. The original numerical lists, datasets and illustrations are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Suggested credit is Pavol Kumorovitz, Smooth Sums v1.0.0, with a link to [this release](https://github.com/PavolKum/smooth-sums/releases/tag/v1.0.0). Third-party works retain their original terms.
+The [MIT licence](LICENSE) covers the original code, Lean sources and documentation. The original numerical lists, datasets and illustrations are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Suggested credit is Pavol Kumorovitz, Smooth Sums v1.1.0, with a link to [this release](https://github.com/PavolKum/smooth-sums/releases/tag/v1.1.0). Third-party works retain their original terms.
 
 The 4/3 sources and decimal list are reproduced from [Research Notes](https://github.com/PavolKum/research-notes/tree/11feb5dd8dc3b8504352914b777c282fe84a30d0/smooth-sums) under those terms. The 5/4 proof adapts the earlier checker and adds a residue decomposition. The remaining Lean proofs, certificate inputs, replay programs and diagrams were developed as part of this research. The decimal files contain mathematical integers. The batch generator creates proof terms locally. No external code libraries, compiler binaries, recordings or machine logs are bundled.
 

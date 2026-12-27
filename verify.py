@@ -14,9 +14,11 @@ def check_manifest():
         require(p.resolve().is_relative_to(root) and not p.is_symlink() and name not in found,name)
         require(hashlib.sha256(p.read_bytes()).hexdigest()==digest,'File changed: '+name)
         found.add(name)
-    require(len(found)==196 and sum(s.endswith('.lean') for s in found)==164,'Incomplete release')
-    require({'verify.py','Explore.html','results.json','six/negative/TrueSum.lean.fail'}<=found,'Missing control')
-    print('PASS 196 payload digests, including 164 Lean sources')
+    require(len(found)==5052 and sum(s.endswith('.lean') for s in found)==5015,'Incomplete release')
+    require({'verify.py','Explore.html','results.json','six/negative/TrueSum.lean.fail',
+             'seven-six/prepare.py','seven-six/ReplayResult.lean','seven-six/InitialDone.lean',
+             'seven-six/MiddleDone.lean','seven-six/SharpDone.lean','seven-six/SHA256SUMS'}<=found,'Missing control')
+    print('PASS 5052 payload digests, including 5015 Lean sources')
     return found
 
 def smooth(n):
@@ -41,6 +43,21 @@ def record_checks(rows,manifest):
         ns,decl=name.rsplit('.',1)
         require('namespace '+ns+'\n' in src and re.search(r'\btheorem '+re.escape(decl)+r'\b',src),name)
         require(bool(row['assumptions'])==(scope=='conditional'),'Mislabeled assumptions')
+        if scope in ('cutoff','ratio_interval'):
+            require(ns=='SmoothSums' and path=='seven-six/ReplayResult.lean' and 'count' not in row,name)
+            if scope=='cutoff':
+                require((decl,tuple(row['ratio']),row['rule']) in (
+                    ('cutoff',(7,6),'inclusive'),('strictCutoff',(7,6),'strict'),
+                    ('cutoffAtLower',(729,625),'inclusive')),name)
+                require((row['last_exception'],row['all_from'])==(11880262287,11880262288),name)
+                p,q=row['ratio']
+                pred='Strict' if row['rule']=='strict' else 'Fits'
+                statement=' '.join(src.split('theorem '+decl+' :',1)[1].split(':=',1)[0].split())
+                require(statement==f'¬ {pred} {p} {q} 11880262287 ∧ ∀ n : Nat, 11880262288 ≤ n → {pred} {p} {q} n',name)
+            else:
+                require(decl=='sameTotals' and row['rule']=='inclusive' and row['reference_ratio']==[7,6] and
+                    row['lower_inclusive']==[729,625] and row['upper_exclusive']==[4782969,4096000],name)
+                require('729*q ≤ 625*p ∧ 4096000*p < 4782969*q' in src,name)
         if scope=='conditional':
             require(len(row['assumptions'])==(2 if name in ('Join.last7','Plateau.exactInterval') else 1),name)
             require(name not in ('Join.last7','Plateau.exactInterval') or
@@ -82,7 +99,7 @@ def record_checks(rows,manifest):
             witness(row['target'],row['terms'],p,q,row['rule']=='strict')
             expected='['+','.join(map(str,row['terms']))+']'
             require(expected in re.sub(r'\s','',src),name)
-    require(counts=={'complete':2,'single_failure':12,'witness':18,'single_threshold':3,
+    require(counts=={'cutoff':3,'ratio_interval':1,'complete':2,'single_failure':12,'witness':18,'single_threshold':3,
                      'finite_subset':1,'equivalence':1,'conditional':7},'Incomplete claim index')
     return {r['theorem']:r for r in rows}
 
@@ -90,6 +107,7 @@ def main():
     if not __debug__ or sys.version_info<(3,10):raise RuntimeError('Python 3.10+ without -O required')
     manifest=check_manifest()
     data=json.loads(read('results.json'))
+    require(data['version']==2 and data['seven_six_replay']['modules']==4851,'Wrong replay')
     rows=data['results']
     claims=record_checks(rows,manifest)
     example=claims['Reject.First7Sum.atLimit']
@@ -97,9 +115,14 @@ def main():
     require(len(terms)==16 and 2187*max(terms)==2560*min(terms),'Not on the boundary')
     require(terms==json.loads(re.search(r'const terms=(\[.*?\]);',read('Explore.html'))[1]),'Graph differs')
     witness(69,[20,24,25],5,4,False)
-    for mutate in ('assumptions','wrong_band','unnamed_band','terms','repeat','rule','target'):
+    for mutate in ('assumptions','wrong_band','unnamed_band','terms','repeat','rule','target',
+                   'cutoff','interval','count','premise'):
         altered=copy.deepcopy(rows)
         by_name={r['theorem']:r for r in altered}
+        if mutate=='cutoff':by_name['SmoothSums.cutoff']['all_from']+=1
+        if mutate=='interval':by_name['SmoothSums.sameTotals']['upper_exclusive'][0]+=1
+        if mutate=='count':by_name['SmoothSums.cutoff']['count']=1
+        if mutate=='premise':by_name['SmoothSums.strictCutoff']['assumptions'].append('external')
         if mutate=='assumptions':by_name['Join.last7']['assumptions'].pop()
         if mutate=='wrong_band':by_name['Oct.Tight.tail']['assumptions']=['Oct.Four.Initial']
         if mutate=='unnamed_band':by_name['Oct.StrictFinal.tail65half']['assumptions']=['bands']
@@ -110,7 +133,7 @@ def main():
         try:record_checks(altered,manifest)
         except ValueError:pass
         else:raise RuntimeError('Failed to reject '+mutate)
-    print('PASS 44 indexed claims, explicit sums and seven rejected mutations')
+    print('PASS 48 indexed claims, explicit sums and eleven rejected mutations')
     for args in [['five-four/replay.py','--sources-only'],
                  ['five-four/check_E.py','five-four/lean/Lower54.lean','five-four/exceptions_54.txt'],
                  ['six/negative/descend.py','--check']]:

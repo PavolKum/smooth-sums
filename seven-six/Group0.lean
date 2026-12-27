@@ -1,0 +1,105 @@
+import Band0_500_731794257_8388608
+import Band0_500_736611392_8388608
+import Band0_2500_149000000_2097152
+import Band0_500_755485760_8388608
+import Band0_500_763874368_8388608
+import Band0_500_772262976_8388608
+import Band0_500_780651584_8388608
+import Band0_500_789040192_8388608
+import Band0_500_797428800_8388608
+import Band0_500_805817408_8388608
+import Band0_500_814206016_8388608
+import Band0_500_822594624_8388608
+import Band0_500_830983232_8388608
+import Band0_500_839371840_8388608
+import Band0_500_847760448_8388608
+import Band0_500_856149056_8388608
+import Band0_500_864537664_8388608
+import Band0_500_872926272_8388608
+import Band0_500_881314880_8388608
+import Band0_500_889703488_8388608
+import Band0_500_898092096_8388608
+import Band0_500_906480704_8388608
+import Band0_500_914869312_8388608
+import Band0_500_923257920_8388608
+import Band0_500_931646528_8388608
+import Band0_500_940035136_8388608
+import Band0_500_948423744_8388608
+import Band0_500_956812352_8388608
+import Band0_500_965200960_8388608
+import Band0_500_973589568_8388608
+import Band0_500_981978176_8388608
+import Band0_500_990295320_8388608
+set_option autoImplicit false
+set_option maxHeartbeats 8000000
+namespace Oct.Ribbon
+theorem panel0 (m : Nat) (lo : 365897128500 ≤ m) (hi : m ≤ 499341963599) :
+    Hit (Four.groups7 0) m := by
+  by_cases a731794257 : m ≤ 370091432499
+  · exact Band0_500_731794257_8388608.complete m (by omega) a731794257
+  by_cases a736611392 : m ≤ 372499999999
+  · exact Band0_500_736611392_8388608.complete m (by omega) a736611392
+  by_cases a149000000 : m ≤ 377742879999
+  · exact Band0_2500_149000000_2097152.complete m (by omega) a149000000
+  by_cases a755485760 : m ≤ 381937183999
+  · exact Band0_500_755485760_8388608.complete m (by omega) a755485760
+  by_cases a763874368 : m ≤ 386131487999
+  · exact Band0_500_763874368_8388608.complete m (by omega) a763874368
+  by_cases a772262976 : m ≤ 390325791999
+  · exact Band0_500_772262976_8388608.complete m (by omega) a772262976
+  by_cases a780651584 : m ≤ 394520095999
+  · exact Band0_500_780651584_8388608.complete m (by omega) a780651584
+  by_cases a789040192 : m ≤ 398714399999
+  · exact Band0_500_789040192_8388608.complete m (by omega) a789040192
+  by_cases a797428800 : m ≤ 402908703999
+  · exact Band0_500_797428800_8388608.complete m (by omega) a797428800
+  by_cases a805817408 : m ≤ 407103007999
+  · exact Band0_500_805817408_8388608.complete m (by omega) a805817408
+  by_cases a814206016 : m ≤ 411297311999
+  · exact Band0_500_814206016_8388608.complete m (by omega) a814206016
+  by_cases a822594624 : m ≤ 415491615999
+  · exact Band0_500_822594624_8388608.complete m (by omega) a822594624
+  by_cases a830983232 : m ≤ 419685919999
+  · exact Band0_500_830983232_8388608.complete m (by omega) a830983232
+  by_cases a839371840 : m ≤ 423880223999
+  · exact Band0_500_839371840_8388608.complete m (by omega) a839371840
+  by_cases a847760448 : m ≤ 428074527999
+  · exact Band0_500_847760448_8388608.complete m (by omega) a847760448
+  by_cases a856149056 : m ≤ 432268831999
+  · exact Band0_500_856149056_8388608.complete m (by omega) a856149056
+  by_cases a864537664 : m ≤ 436463135999
+  · exact Band0_500_864537664_8388608.complete m (by omega) a864537664
+  by_cases a872926272 : m ≤ 440657439999
+  · exact Band0_500_872926272_8388608.complete m (by omega) a872926272
+  by_cases a881314880 : m ≤ 444851743999
+  · exact Band0_500_881314880_8388608.complete m (by omega) a881314880
+  by_cases a889703488 : m ≤ 449046047999
+  · exact Band0_500_889703488_8388608.complete m (by omega) a889703488
+  by_cases a898092096 : m ≤ 453240351999
+  · exact Band0_500_898092096_8388608.complete m (by omega) a898092096
+  by_cases a906480704 : m ≤ 457434655999
+  · exact Band0_500_906480704_8388608.complete m (by omega) a906480704
+  by_cases a914869312 : m ≤ 461628959999
+  · exact Band0_500_914869312_8388608.complete m (by omega) a914869312
+  by_cases a923257920 : m ≤ 465823263999
+  · exact Band0_500_923257920_8388608.complete m (by omega) a923257920
+  by_cases a931646528 : m ≤ 470017567999
+  · exact Band0_500_931646528_8388608.complete m (by omega) a931646528
+  by_cases a940035136 : m ≤ 474211871999
+  · exact Band0_500_940035136_8388608.complete m (by omega) a940035136
+  by_cases a948423744 : m ≤ 478406175999
+  · exact Band0_500_948423744_8388608.complete m (by omega) a948423744
+  by_cases a956812352 : m ≤ 482600479999
+  · exact Band0_500_956812352_8388608.complete m (by omega) a956812352
+  by_cases a965200960 : m ≤ 486794783999
+  · exact Band0_500_965200960_8388608.complete m (by omega) a965200960
+  by_cases a973589568 : m ≤ 490989087999
+  · exact Band0_500_973589568_8388608.complete m (by omega) a973589568
+  by_cases a981978176 : m ≤ 495183391999
+  · exact Band0_500_981978176_8388608.complete m (by omega) a981978176
+  by_cases a990295320 : m ≤ 499341963999
+  · exact Band0_500_990295320_8388608.complete m (by omega) a990295320
+  omega
+#check panel0
+#print axioms panel0
+end Oct.Ribbon

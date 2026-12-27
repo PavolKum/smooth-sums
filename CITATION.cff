@@ -5,10 +5,10 @@ type: software
 authors:
   - family-names: Kumorovitz
     given-names: Pavol
-version: "1.0.0"
+version: "1.1.0"
 date-released: 2026-12-27
 repository-code: "https://github.com/PavolKum/smooth-sums"
-url: "https://github.com/PavolKum/smooth-sums/releases/tag/v1.0.0"
+url: "https://github.com/PavolKum/smooth-sums/releases/tag/v1.1.0"
 keywords:
   - additive number theory
   - 5-smooth integers
