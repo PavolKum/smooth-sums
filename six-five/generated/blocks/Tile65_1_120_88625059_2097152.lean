@@ -1,0 +1,18 @@
+import Zone65_1_120_88625059_2097152_0_17
+import Zone65_1_120_88625059_2097152_17_31
+import Zone65_1_120_88625059_2097152_31_47
+import Zone65_1_120_88625059_2097152_47_61
+import Zone65_1_120_88625059_2097152_61_77
+import Zone65_1_120_88625059_2097152_77_91
+import Zone65_1_120_88625059_2097152_91_107
+import Zone65_1_120_88625059_2097152_107_120
+set_option autoImplicit false
+set_option maxHeartbeats 6000000
+namespace Oct.Six.Tile65_1_120_88625059_2097152
+theorem rectangle : Rect 1 120 88625059 2097152 0 120 :=
+  (glue (glue (glue Zone65_1_120_88625059_2097152_0_17.covered Zone65_1_120_88625059_2097152_17_31.covered) (glue Zone65_1_120_88625059_2097152_31_47.covered Zone65_1_120_88625059_2097152_47_61.covered)) (glue (glue Zone65_1_120_88625059_2097152_61_77.covered Zone65_1_120_88625059_2097152_77_91.covered) (glue Zone65_1_120_88625059_2097152_91_107.covered Zone65_1_120_88625059_2097152_107_120.covered)))
+theorem covered : Span 1 10635007080 10886665320 :=
+  consecutive (by decide) rectangle
+#check covered
+#print axioms covered
+end Oct.Six.Tile65_1_120_88625059_2097152

@@ -14,11 +14,13 @@ def check_manifest():
         require(p.resolve().is_relative_to(root) and not p.is_symlink() and name not in found,name)
         require(hashlib.sha256(p.read_bytes()).hexdigest()==digest,'File changed: '+name)
         found.add(name)
-    require(len(found)==5052 and sum(s.endswith('.lean') for s in found)==5015,'Incomplete release')
+    require(len(found)==5564 and sum(s.endswith('.lean') for s in found)==5522,'Incomplete release')
+    require({'six-five/Final65.lean','six-five/Reader65.lean','six-five/prepare.py',
+             'six-five/SHA256SUMS','six-five/source_replay.py'}<=found,'Missing 6/5 proof')
     require({'verify.py','Explore.html','results.json','six/negative/TrueSum.lean.fail',
              'seven-six/prepare.py','seven-six/ReplayResult.lean','seven-six/InitialDone.lean',
              'seven-six/MiddleDone.lean','seven-six/SharpDone.lean','seven-six/SHA256SUMS'}<=found,'Missing control')
-    print('PASS 5052 payload digests, including 5015 Lean sources')
+    print('PASS 5564 payload digests, including 5522 Lean sources')
     return found
 
 def smooth(n):
@@ -43,7 +45,18 @@ def record_checks(rows,manifest):
         ns,decl=name.rsplit('.',1)
         require('namespace '+ns+'\n' in src and re.search(r'\btheorem '+re.escape(decl)+r'\b',src),name)
         require(bool(row['assumptions'])==(scope=='conditional'),'Mislabeled assumptions')
-        if scope in ('cutoff','ratio_interval'):
+        if ns=='SixFifths':
+            require(scope=='cutoff' and path=='six-five/Reader65.lean' and 'count' not in row,name)
+            require(row['ratio']==[6,5] and row['assumptions']==[],name)
+            spec={'inclusiveCutoff':('inclusive','Inclusive',261669009,'≤'),
+                  'strictCutoff':('strict','Exclusive',456252876,'<')}
+            require(decl in spec,name)
+            rule,pred,n,sign=spec[decl]
+            require((row['rule'],row['last_exception'],row['all_from'])==(rule,n,n+1),name)
+            statement=' '.join(src.split('theorem '+decl+' :',1)[1].split(':=',1)[0].split())
+            require(statement==f'¬ {pred} {n} ∧ ∀ n : Nat, {n+1} ≤ n → {pred} n',name)
+            require('5*u '+sign+' 6*v' in src.split('def '+pred+' ',1)[1].split('\n\n',1)[0],name)
+        elif scope in ('cutoff','ratio_interval'):
             require(ns=='SmoothSums' and path=='seven-six/ReplayResult.lean' and 'count' not in row,name)
             if scope=='cutoff':
                 require((decl,tuple(row['ratio']),row['rule']) in (
@@ -99,7 +112,7 @@ def record_checks(rows,manifest):
             witness(row['target'],row['terms'],p,q,row['rule']=='strict')
             expected='['+','.join(map(str,row['terms']))+']'
             require(expected in re.sub(r'\s','',src),name)
-    require(counts=={'cutoff':3,'ratio_interval':1,'complete':2,'single_failure':12,'witness':18,'single_threshold':3,
+    require(counts=={'cutoff':5,'ratio_interval':1,'complete':2,'single_failure':12,'witness':18,'single_threshold':3,
                      'finite_subset':1,'equivalence':1,'conditional':7},'Incomplete claim index')
     return {r['theorem']:r for r in rows}
 
@@ -108,6 +121,10 @@ def main():
     manifest=check_manifest()
     data=json.loads(read('results.json'))
     require(data['version']==2 and data['seven_six_replay']['modules']==4851,'Wrong replay')
+    proof=data['six_five_replay']
+    require(proof['modules']==5358 and proof['success']=='PASS Reader65 5358 modules'
+            and proof['sha256']=='9de1668dc240d2c919a2735155c8ab38e2b4b0f064f5c6781c9ba3e3f17250c2',
+            'Wrong 6/5 replay')
     rows=data['results']
     claims=record_checks(rows,manifest)
     example=claims['Reject.First7Sum.atLimit']
@@ -116,9 +133,13 @@ def main():
     require(terms==json.loads(re.search(r'const terms=(\[.*?\]);',read('Explore.html'))[1]),'Graph differs')
     witness(69,[20,24,25],5,4,False)
     for mutate in ('assumptions','wrong_band','unnamed_band','terms','repeat','rule','target',
-                   'cutoff','interval','count','premise'):
+                   'cutoff','interval','count','premise','strict65','inclusive65','count65','rule65'):
         altered=copy.deepcopy(rows)
         by_name={r['theorem']:r for r in altered}
+        if mutate=='strict65':by_name['SixFifths.strictCutoff']['last_exception']+=1
+        if mutate=='inclusive65':by_name['SixFifths.inclusiveCutoff']['all_from']-=1
+        if mutate=='count65':by_name['SixFifths.inclusiveCutoff']['count']=1
+        if mutate=='rule65':by_name['SixFifths.strictCutoff']['rule']='inclusive'
         if mutate=='cutoff':by_name['SmoothSums.cutoff']['all_from']+=1
         if mutate=='interval':by_name['SmoothSums.sameTotals']['upper_exclusive'][0]+=1
         if mutate=='count':by_name['SmoothSums.cutoff']['count']=1
@@ -133,7 +154,7 @@ def main():
         try:record_checks(altered,manifest)
         except ValueError:pass
         else:raise RuntimeError('Failed to reject '+mutate)
-    print('PASS 48 indexed claims, explicit sums and eleven rejected mutations')
+    print('PASS 50 indexed claims, explicit sums and fifteen rejected mutations')
     for args in [['five-four/replay.py','--sources-only'],
                  ['five-four/check_E.py','five-four/lean/Lower54.lean','five-four/exceptions_54.txt'],
                  ['six/negative/descend.py','--check']]:
