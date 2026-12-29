@@ -14,13 +14,13 @@ def check_manifest():
         require(p.resolve().is_relative_to(root) and not p.is_symlink() and name not in found,name)
         require(hashlib.sha256(p.read_bytes()).hexdigest()==digest,'File changed: '+name)
         found.add(name)
-    require(len(found)==5564 and sum(s.endswith('.lean') for s in found)==5522,'Incomplete release')
-    require({'six-five/Final65.lean','six-five/Reader65.lean','six-five/prepare.py',
+    require(len(found)==5566 and sum(s.endswith('.lean') for s in found)==5522,'Incomplete release')
+    require({'story/cover.svg','story/index.html','six-five/Final65.lean','six-five/Reader65.lean','six-five/prepare.py',
              'six-five/SHA256SUMS','six-five/source_replay.py'}<=found,'Missing 6/5 proof')
     require({'verify.py','Explore.html','results.json','six/negative/TrueSum.lean.fail',
              'seven-six/prepare.py','seven-six/ReplayResult.lean','seven-six/InitialDone.lean',
              'seven-six/MiddleDone.lean','seven-six/SharpDone.lean','seven-six/SHA256SUMS'}<=found,'Missing control')
-    print('PASS 5564 payload digests, including 5522 Lean sources')
+    print('PASS 5566 payload digests, including 5522 Lean sources')
     return found
 
 def smooth(n):

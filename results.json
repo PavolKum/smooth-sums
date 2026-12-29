@@ -1,6 +1,7 @@
 {
   "version": 2,
   "lean": "4.24.0",
+  "problem": "In Smooth Sums, you add one or more distinct 5-smooth numbers, meaning 1 or any product of 2s, 3s and 5s. Choose a ratio r > 1 and require the largest term to be at most r times the smallest. Is there a last positive integer you can’t make, and if so, how fast does it grow as r approaches 1 from above?",
   "definition": "Nonempty sum of distinct positive integers 2^i 3^j 5^k, with nonnegative exponents. A ratio is [numerator, denominator]. Compare largest/smallest to the ratio using <= for inclusive and < for strict.",
   "scope": "Selected statements. Complete records classify the entire positive exception set. Cutoff records prove the maximum only. Conditional records describe the assumptions in an intermediate theorem. Consult the unconditional entries for the final 6/5 and 7/6 results.",
   "results": [

@@ -44,11 +44,22 @@ summary{cursor:pointer;font-weight:600}
 #terms li:first-child,#terms li:last-child{border-color:var(--gold)}
 footer{color:var(--soft);font-size:15px}
 @media(max-width:600px){body{font-size:16px}.keys{gap:7px}button{padding:10px 11px;font-size:15px}#state{min-height:112px}#minimum span{font-size:12px;left:5px}#terms{grid-template-columns:repeat(2,minmax(0,1fr))}header{font-size:11px}.row{gap:8px}}
+#problem{max-width:43em;line-height:1.55;margin:10px 0 6px;user-select:all}
+.copy-line{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-bottom:16px}
+#copy-problem{cursor:pointer;background:transparent;border:0;border-bottom:1px solid currentColor;border-radius:0;font:600 15px/1.35 "Segoe UI",sans-serif;color:#ffc21a;padding:6px 0 3px}
+#copy-problem:hover{color:white}#copy-problem:focus-visible{outline:2px solid white;outline-offset:4px}
+#copy-status{font-size:14px;color:#c5c6c9}
+#intro{border:0;margin:6px 0 0;padding:0}
+#intro summary{font-weight:500;font-size:15px;color:var(--gold)}
 </style>
 <header><span>Smooth Sums &nbsp; / &nbsp; One integer</span><a href="README.md">Proof collection</a></header>
 <main>
 <h1>Can you make <strong>11,880,262,287?</strong></h1>
-<p>Choose distinct whole numbers made by multiplying 2, 3 and 5, with 1 also allowed. How much bigger can the largest piece be than the smallest?</p>
+<p>Use distinct numbers made from the prime factors 2, 3 and 5, with 1 also allowed. Move the slider to find how close in size the terms can be.</p>
+<details id="intro"><summary>Smooth Sums in three sentences</summary>
+<p id="problem">In Smooth Sums, you add one or more distinct 5-smooth numbers, meaning 1 or any product of 2s, 3s and 5s. Choose a ratio <span style="white-space:nowrap">r &gt; 1</span> and require the largest term to be at most r times the smallest. Is there a last positive integer you can’t make, and if so, how fast does it grow as r approaches 1 from above?</p>
+<div class="copy-line"><button type="button" id="copy-problem">Copy problem</button><span id="copy-status" role="status"></span></div>
+</details>
 <div class="row controls"><span class="small">Allowed spread</span><output id="current" for="range"></output></div>
 <div id="graph">
 <div id="track"><div class="bar"></div><div id="minimum"><span>2,560/2,187</span></div><div id="marker"></div><input id="range" type="range" min="0" max="2000" step="1" value="667" aria-label="Allowed percentage spread between 16 and 18 percent"></div>
@@ -101,5 +112,18 @@ el('wide').onclick=()=>choose('wide',118,100);
 el('range').oninput=e=>choose('drag',116000+Number(e.target.value),100000);
 el('equal').onchange=update;
 update();
+</script>
+<script>
+document.getElementById('copy-problem').addEventListener('click',async()=>{
+  const text=document.getElementById('problem'), status=document.getElementById('copy-status');
+  try{
+    await navigator.clipboard.writeText(text.textContent.trim());
+    status.textContent='Copied';
+  }catch{
+    const selection=window.getSelection();
+    selection.selectAllChildren(text);
+    status.textContent='Text selected. Use Copy or press Ctrl+C.';
+  }
+});
 </script>
 </html>
